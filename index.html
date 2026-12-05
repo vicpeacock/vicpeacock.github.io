@@ -1,12 +1,132 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects</title>
-    <meta http-equiv="refresh" content="0; url=comparator/" />
-  </head>
-  <body>
-    <p><a href="comparator/">Comparator</a></p>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Vincenzo Pallotta</title>
+<meta name="description" content="AI projects by Vincenzo Pallotta (HEIG-VD): Knowledge Navigator, Design-Thinking Agents, Comparator.">
+<link rel="icon" href="comparator/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('kn-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<style>
+:root{
+  --bg:#070b14; --raised:#0d1526; --ink:255 255 255; --fg:#f8fafc; --muted:#9ca3af; --subtle:#6b7280;
+  --cyan:34 211 238; --purple:168 85 247; --amber:251 191 36; --green:52 211 153;
+  color-scheme:dark;
+}
+:root.light{
+  --bg:#f4f6fb; --raised:#ffffff; --ink:15 23 42; --fg:#0f172a; --muted:#475569; --subtle:#64748b;
+  --cyan:14 116 144; --purple:126 34 206; --amber:180 83 9; --green:4 120 87;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;
+  background-image:radial-gradient(60rem 30rem at 15% -10%,rgb(var(--cyan)/.12),transparent 60%),
+                   radial-gradient(50rem 30rem at 100% 0%,rgb(var(--purple)/.12),transparent 60%)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,rgb(var(--cyan)),rgb(var(--purple)));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgb(var(--cyan)/.25)}
+.toggle{border:1px solid rgb(var(--ink)/.15);background:transparent;color:var(--fg);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;font-size:13px}
+.toggle:hover{border-color:rgb(var(--cyan)/.6)}
+.hero{padding:64px 0 36px;max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--cyan))}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:17px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-top:22px}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid rgb(var(--ink)/.1);border-radius:18px;overflow:hidden;
+  background:rgb(var(--ink)/.03);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgb(var(--accent)/.6);box-shadow:0 18px 40px -18px rgb(var(--accent)/.55);outline:none}
+.media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--raised)}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .media img{transform:scale(1.04)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,transparent 55%)}
+.badge{position:absolute;z-index:1;top:12px;left:12px;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
+  color:#fff;background:rgb(var(--accent)/.85);backdrop-filter:blur(6px)}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.tagline{margin:0;color:rgb(var(--accent));font-weight:500;font-size:14.5px}
+.desc{margin:0;color:var(--muted);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:12px;color:var(--muted);border:1px solid rgb(var(--ink)/.12);border-radius:999px;padding:2px 9px}
+.go{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:13.5px;font-weight:600;color:rgb(var(--accent))}
+.langs{font-weight:400;color:var(--subtle);font-size:12.5px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid rgb(var(--ink)/.1);color:var(--subtle);font-size:13px;
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.card,.media img{transition:none}.card:hover{transform:none}.card:hover .media img{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true">VP</span><span>Vincenzo Pallotta</span></div>
+    <button class="toggle" id="theme" type="button" aria-label="Switch theme">☀︎ Light</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Projects</div>
+    <h1>AI that reasons, explains and collaborates</h1>
+    <p class="lead">Applied research projects from HEIG-VD on knowledge management, innovation methods and decision support. Each one has its own page with a demo, use cases and how it works.</p>
+  </section>
+
+  <main class="grid">
+    <a class="card" href="knowledge-navigator/" style="--accent:var(--cyan)">
+      <div class="media"><span class="badge">Neuro-symbolic AI</span>
+        <img src="knowledge-navigator/images/hero.png" alt="" loading="lazy"></div>
+      <div class="body">
+        <h2>Knowledge Navigator</h2>
+        <p class="tagline">Precision knowledge management for Swiss organizations</p>
+        <p class="desc">Knows who knows what, what was true when, and why things changed. Every answer is checked against your facts and rules and comes with its sources.</p>
+        <div class="tags"><span class="tag">Expertise maps</span><span class="tag">Perspectives</span><span class="tag">Time and change</span><span class="tag">Diagnosis</span></div>
+        <div class="go"><span>Explore →</span><span class="langs">EN · FR · IT · DE</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="design-agents/" style="--accent:var(--purple)">
+      <div class="media"><span class="badge">Multi-agent AI</span>
+        <img src="design-agents/images/thumbnail.png" alt="" loading="lazy"></div>
+      <div class="body">
+        <h2>Design-Thinking Agents</h2>
+        <p class="tagline">Run Design Thinking workshops with AI agents</p>
+        <p class="desc">Specialized agents accompany a team through every phase of Design Thinking, from empathy to prototype, as collaborators rather than oracles.</p>
+        <div class="tags"><span class="tag">Design Thinking</span><span class="tag">Workshops</span><span class="tag">Innovation</span></div>
+        <div class="go"><span>Explore →</span><span class="langs">EN · FR · IT · DE</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="comparator/" style="--accent:var(--amber)">
+      <div class="media"><span class="badge">Decision support</span>
+        <img src="comparator/landing/hero-shopping.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h2>Comparator</h2>
+        <p class="tagline">Buy with reasons, not rankings</p>
+        <p class="desc">Weight your needs, search the live web and see why each product fits you, then where to buy it. Free product comparison driven by what matters to you.</p>
+        <div class="tags"><span class="tag">Needs-based comparison</span><span class="tag">Live web</span><span class="tag">Multilingual</span></div>
+        <div class="go"><span>Explore →</span><span class="langs">EN · FR · IT · DE</span></div>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <span>© 2026 Vincenzo Pallotta · HEIG-VD / HES-SO</span>
+    <a href="https://github.com/vicpeacock">github.com/vicpeacock</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme');
+  function label(){var light=document.documentElement.classList.contains('light');
+    btn.textContent=light?'☾ Dark':'☀︎ Light';btn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');}
+  btn.addEventListener('click',function(){
+    var light=document.documentElement.classList.toggle('light');
+    try{localStorage.setItem('kn-theme',light?'light':'dark')}catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
 </html>
